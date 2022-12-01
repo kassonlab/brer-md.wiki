@@ -16,6 +16,10 @@ See https://www.rcac.purdue.edu/knowledge/anvil/software/compile/nvidiagpu
 
 I'll assume we want GPU-enabled GROMACS.
 
+## modtree warning
+
+`module load modtree/gpu` or `module load modtree/cpu` wipes whatever gets set by `module use`. You will have to `module use $HOME/privatemodules` (or whatever path) again after toggling the modtree.
+
 ## First time environment creation
 
 Create an anaconda environment named *brer-test*.
@@ -43,7 +47,7 @@ pip install mpi4py
 
 #### Notes
 
-Don't forget to first `module use $HOME/privatemodules` and `module load modtree/gpu conda-env/brer-test-py3.8.8`!
+Don't forget to first `module load modtree/gpu`, then `module use $HOME/privatemodules` and `module load conda-env/brer-test-py3.8.8`!
 
 The default `/usr/bin/cmake` is broken, at least when `modtree/gpu` is loaded. Do `module load cmake`.
 
