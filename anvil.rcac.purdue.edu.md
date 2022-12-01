@@ -1,1 +1,182 @@
-currently a work in progress by @eirrgang. (Do not edit right now!)
+At least some of the Python installations on Anvil are a bit weird and don't work right with Python venvs. The admins suggest *anaconda* plus some custom local tools.
+
+Please read https://www.rcac.purdue.edu/knowledge/anvil/run/examples/apps/python/packages!
+
+Then, consider the following attempt at a recipe.
+
+## GPU and CPU binaries are not necessarily compatible!
+
+For binaries that link to CUDA, the `modtree/gpu` tools need to be active. You will get run-time linking errors if you have `modtree/cpu` or no modtree module loaded when trying to dynamically load CUDA-enabled libraries.
+
+### GPU compatible toolchain
+
+See https://www.rcac.purdue.edu/knowledge/anvil/software/compile/nvidiagpu
+
+`module load modtree/gpu` and `module load modtree/cpu` use different versions of gcc, by default. This means that a CMake build system configured with one of the modtree sets will not have the right compiler flags for the other.
+
+I'll assume we want GPU-enabled GROMACS.
+
+## First time environment creation
+
+Create an anaconda environment named *brer-test*.
+
+```
+module purge
+module load modtree/gpu
+module load anaconda
+conda-env-mod create -n brer-test -y
+```
+
+The terminal output identifies that I will want to use `module use $HOME/privatemodules` and `module load conda-env/brer-test-py3.8.8` now and in the future (such as in job scripts).
+
+```
+module use $HOME/privatemodules
+module load conda-env/brer-test-py3.8.8
+# Supposedly, I have activated the venv. `CONDA_DEFAULT_ENV` is now set, but not `VIRTUAL_ENV`.
+pip list
+# The system site-packages are not available.
+# Supposedly, mpi4py installs fine.
+pip install mpi4py
+```
+
+## GROMACS
+
+#### Notes
+
+Don't forget to first `module use $HOME/privatemodules` and `module load modtree/gpu conda-env/brer-test-py3.8.8`!
+
+The default `/usr/bin/cmake` is broken, at least when `modtree/gpu` is loaded. Do `module load cmake`.
+
+The `fftw` module disappears when you `module load modtree/gpu`, so we will use `GMX_BUILD_OWN_FFTW=ON`.
+
+### Install GROMACS 2019
+
+*TBD*
+
+### Install GROMACS 2022
+```
+wget ftp://ftp.gromacs.org/gromacs/gromacs-2022.4.tar.gz
+tar xf gromacs-2022.4.tar.gz
+cd gromacs-2022.4
+mkdir build
+cd build
+```
+
+Choose an installation path and provide it as your CMAKE_INSTALL_PREFIX.
+You could install in your home directory.
+For an installation to be shared with others in the group, install to somewhere in `$PROJECT`.
+
+The following example names the installation according to some key aspects of its configuration:
+* thread-MPI
+* CUDA-enabled
+* GROMACS version
+
+```
+module load cmake
+cmake .. -DCMAKE_INSTALL_PREFIX=$PROJECT/gromacs2022-tmpi-gpu -DGMX_THREAD_MPI=ON -DGMX_INSTALL_LEGACY_API=ON -DGMX_GPU=CUDA -DGMX_BUILD_OWN_FFTW=ON
+# Tell cmake to run either `make` or `ninja` with 10 processes.
+cmake --build . --target install -- -j10
+```
+
+Come back after lunch, then:
+
+```
+. $PROJECT/gromacs2022-tmpi-gpu/bin/GMXRC
+gmx --version
+```
+
+#### Notes
+https://www.rcac.purdue.edu/knowledge/anvil/software/optimization recommends using 
+`-march=core-avx2` for gcc < 9.3, but gromacs CMake seems to think `-mavx2` is enough...
+
+TODO: Investigate the following warning.
+```
+CMake Warning at /apps/spack/anvilgpu/apps/cmake/3.20.0-gcc-8.4.1-5csv3oi/share/cmake-3.20/Modules/FindCUDA.cmake:1985 (add_library):
+  Cannot generate a safe runtime search path for target libgromacs because
+  files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libgomp.so.1] in /usr/lib/gcc/x86_64-redhat-linux/8 may be hidden by files in:
+      /apps/spack/anvilgpu/apps/anaconda/2021.05-py38-gcc-8.4.1-vrzyh2x/lib
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  cmake/gmxManageNvccConfig.cmake:328 (cuda_add_library)
+  src/gromacs/CMakeLists.txt:178 (gmx_cuda_add_library)
+```
+
+### Install GROMACS 2023
+
+*TBD*
+
+## gmxapi Python package
+### Install gmxapi 0.3.x
+
+```
+module use $HOME/privatemodules
+module load modtree/gpu cmake conda-env/brer-test-py3.8.8
+. $PROJECT/gromacs2022-tmpi-gpu/bin/GMXRC
+```
+
+```
+pip install --no-cache-dir 'gmxapi~=0.3'
+```
+
+On Anvil, I find I have to double-escape certain types of version identifiers. E.g. `pip download gmxapi'\<0.4'`.
+### Install gmxapi 0.4.x
+
+*TBD*
+
+### Notes
+
+The non-GPU nodes have some build support for CUDA, but there are some run-time warnings, such as when importing gmxapi.
+
+`import brer.md` seg-faults on a login-node with `modtree/gpu` loaded, but fails to dynamically load cuda shared object libraries with `modtree/cpu`.
+
+TODO: Figure out why I had to manually unset CMAKE_PREFIX_PATH from the environment. What set it? It may have caused a problem because it was set to a colon-delimited list, but the CMake specification is for a semi-colon-delimited list.
+
+## brer-md
+
+For the latest version of `gmxapi` and a recent GROMACS installation, you can even skip the preceding step and let `brer-md` install its gmxapi dependency automatically.
+
+For older versions of GROMACS and for specific versions of the gmxapi Python package, take heed:
+
+By default, the brer-md build system will install dependencies in an isolated build environment. Since gmxapi ABI is not compatible across minor versions (0.x), make sure that brer-md is built against the dependencies from the installation environment.
+
+Again, don't forget:
+```
+module use $HOME/privatemodules
+module load modtree/gpu cmake conda-env/brer-test-py3.8.8
+```
+
+For older GROMACS or gmxapi, you will also need to help the brer-md build system find the gromacs libraries:
+```
+. $PROJECT/gromacs2022-tmpi-gpu/bin/GMXRC
+```
+
+### Tip: installing dependencies
+
+If you have to suppress the automatic dependency chasing in pip, you can use the `requirements.txt` file from the brer-md repo to pre-install dependencies.
+```
+wget https://raw.githubusercontent.com/kassonlab/brer-md/main/requirements.txt
+pip install -r requirements.txt
+```
+
+### Examples
+To install the latest package from the PyPI test server, for a specific gmxapi version, assuming other dependencies are already installed:
+```
+pip install --no-deps --no-build-isolation --extra-index-url https://test.pypi.org/simple/ brer-md
+```
+
+To install directly from the GitHub repository:
+```
+# Fails for modtree/gpu on login nodes.
+pip install --no-deps --no-build-isolation @ git+https://github.com/kassonlab/brer-md.git@main
+```
+See also https://pip.pypa.io/en/stable/topics/vcs-support/#git
+
+## Running
+
+### Interactive test
+
+### slurm job script
