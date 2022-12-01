@@ -2,7 +2,13 @@
 
 One of the main HPC environments used for development and testing of the [brer](https://github.com/kassonlab/brer_plugin) and [run_brer](https://github.com/kassonlab/run_brer) packages is [rivanna](https://www.rc.virginia.edu/userinfo/rivanna/overview/) at the University of Virginia.
 
+## WARNING (out of date)
+
+The following page was borrowed from the run_brer repo and probably needs some updates. (Please contribute!)
+
 # Recipes for software stacks
+
+There does not seem to be a self-consistent Python installation and compiler toolchain for CUDA-enabled GROMACS 2019 and mpi4py+gmxapi. Sorry.
 
 ## GROMACS 2022
 
