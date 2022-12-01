@@ -175,7 +175,7 @@ pip install --no-deps --no-build-isolation --extra-index-url https://test.pypi.o
 To install directly from the GitHub repository:
 ```
 # Fails for modtree/gpu on login nodes.
-pip install --no-deps --no-build-isolation @ git+https://github.com/kassonlab/brer-md.git@main
+pip install --no-deps --no-build-isolation git+https://github.com/kassonlab/brer-md.git@main
 ```
 See also https://pip.pypa.io/en/stable/topics/vcs-support/#git
 
