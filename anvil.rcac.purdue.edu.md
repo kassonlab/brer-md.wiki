@@ -118,7 +118,9 @@ Call Stack (most recent call first):
 
 ### Install GROMACS 2019
 
-There is a bug that requires you to patch a file. Update `gromacs-2019.6/src/gromacs/awh/biasparams.cpp`. At about line 52, add the line
+There is a bug that requires you to patch a couple of files.
+
+Include the `limits` header. Add the following line to `gromacs-2019.6/src/gromacs/awh/biasparams.cpp` (at about line 52) and `gromacs-2019.6/src/gromacs/mdrun/minimize.cpp` (at about line 54).
 
 ```cpp
 #include <limits>
