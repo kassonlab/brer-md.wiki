@@ -129,7 +129,7 @@ In the `cmake` configuration line, you will need to explicitly set `-DGMXAPI=ON`
 
 For GPU:
 * use `-DGMX_GPU=ON` instead of `-DGMX_GPU=CUDA`. (and don't forget to `module load modtree/gpu`)
-* specify `-DCMAKE_CUDA_ARCHITECTURES=80` to get around an inflexibility in the gromacs 2019 build system.
+* <s>specify `-DCMAKE_CUDA_ARCHITECTURES=80` to get around an inflexibility in the gromacs 2019 build system.</s> *I don't remember how to get around `nvcc fatal   : Unsupported gpu architecture 'compute_30'` in gromacs 2019. TBD...*
 
 ### Install GROMACS 2023
 
