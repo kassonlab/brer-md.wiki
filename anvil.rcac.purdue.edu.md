@@ -127,9 +127,9 @@ Include the `limits` header. Add the following line to `gromacs-2019.6/src/groma
 #### CMake
 In the `cmake` configuration line, you will need to explicitly set `-DGMXAPI=ON` to install necessary headers. You must remove `-DGMX_INSTALL_LEGACY_API=ON` (which was not defined in gromacs 2019). 
 
-For GPU:
+For GPU (ref https://manual.gromacs.org/2019-current/install-guide/index.html#cuda-gpu-acceleration):
 * use `-DGMX_GPU=ON` instead of `-DGMX_GPU=CUDA`. (and don't forget to `module load modtree/gpu`)
-* <s>specify `-DCMAKE_CUDA_ARCHITECTURES=80` to get around an inflexibility in the gromacs 2019 build system.</s> *I don't remember how to get around `nvcc fatal   : Unsupported gpu architecture 'compute_30'` in gromacs 2019. TBD...*
+* explicitly specify the A100 CUDA compute level (ref https://www.rcac.purdue.edu/knowledge/anvil/architecture#specialized_nodes) with `-DGMX_CUDA_TARGET_COMPUTE=80` to get around an inflexibility in the gromacs 2019 build system.
 
 ### Install GROMACS 2023
 
