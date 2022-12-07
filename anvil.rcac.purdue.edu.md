@@ -90,6 +90,13 @@ gmx --version
 ```
 
 #### Notes
+
+For CPU instead of GPU, load `modtree/cpu` instead, and remove the `-DGMX_GPU=CUDA`.
+
+For OpenMPI instead of thread-MPI, replace `-DGMX_THREAD_MPI=ON` with `-DGMX_MPI=ON`.
+
+Use a fresh build directory for each build configuration!
+
 https://www.rcac.purdue.edu/knowledge/anvil/software/optimization recommends using 
 `-march=core-avx2` for gcc < 9.3, but gromacs CMake seems to think `-mavx2` is enough...
 
@@ -107,6 +114,14 @@ CMake Warning at /apps/spack/anvilgpu/apps/cmake/3.20.0-gcc-8.4.1-5csv3oi/share/
 Call Stack (most recent call first):
   cmake/gmxManageNvccConfig.cmake:328 (cuda_add_library)
   src/gromacs/CMakeLists.txt:178 (gmx_cuda_add_library)
+```
+
+### Install GROMACS 2019
+
+There is a bug that requires you to patch a file. Update `gromacs-2019.6/src/gromacs/awh/biasparams.cpp`. At about line 52, add the line
+
+```cpp
+#include <limits>
 ```
 
 ### Install GROMACS 2023
