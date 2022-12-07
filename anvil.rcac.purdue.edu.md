@@ -125,11 +125,15 @@ Include the `limits` header. Add the following line to `gromacs-2019.6/src/groma
 ```
 
 #### CMake
-In the `cmake` configuration line, you will need to explicitly set `-DGMXAPI=ON` to install necessary headers. You must remove `-DGMX_INSTALL_LEGACY_API=ON` (which was not defined in gromacs 2019). For GPU, use `-DGMX_GPU=ON` instead of `-DGMX_GPU=CUDA`. (and don't forget to `module load modtree/gpu`)
+In the `cmake` configuration line, you will need to explicitly set `-DGMXAPI=ON` to install necessary headers. You must remove `-DGMX_INSTALL_LEGACY_API=ON` (which was not defined in gromacs 2019). 
+
+For GPU:
+* use `-DGMX_GPU=ON` instead of `-DGMX_GPU=CUDA`. (and don't forget to `module load modtree/gpu`)
+* specify `-DCMAKE_CUDA_ARCHITECTURES=80` to get around an inflexibility in the gromacs 2019 build system.
 
 ### Install GROMACS 2023
 
-*TBD*
+*TBD... (should be the same as GROMACS 2022)*
 
 ## gmxapi Python package
 ### Install gmxapi 0.3.x
