@@ -53,10 +53,6 @@ The default `/usr/bin/cmake` is broken, at least when `modtree/gpu` is loaded. D
 
 The `fftw` module disappears when you `module load modtree/gpu`, so we will use `GMX_BUILD_OWN_FFTW=ON`.
 
-### Install GROMACS 2019
-
-*TBD*
-
 ### Install GROMACS 2022
 ```
 wget ftp://ftp.gromacs.org/gromacs/gromacs-2022.4.tar.gz
@@ -117,6 +113,8 @@ Call Stack (most recent call first):
 ```
 
 ### Install GROMACS 2019
+
+In the `cmake` configuration line, you will need to explicitly set `-DGMXAPI=ON` to install necessary headers. You must remove `-DGMX_INSTALL_LEGACY_API=ON` (which was not defined in gromacs 2019).
 
 There is a bug that requires you to patch a couple of files.
 
