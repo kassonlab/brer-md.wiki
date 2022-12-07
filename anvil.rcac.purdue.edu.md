@@ -114,7 +114,7 @@ Call Stack (most recent call first):
 
 ### Install GROMACS 2019
 
-In the `cmake` configuration line, you will need to explicitly set `-DGMXAPI=ON` to install necessary headers. You must remove `-DGMX_INSTALL_LEGACY_API=ON` (which was not defined in gromacs 2019).
+#### Patch the source
 
 There is a bug that requires you to patch a couple of files.
 
@@ -123,6 +123,9 @@ Include the `limits` header. Add the following line to `gromacs-2019.6/src/groma
 ```cpp
 #include <limits>
 ```
+
+#### CMake
+In the `cmake` configuration line, you will need to explicitly set `-DGMXAPI=ON` to install necessary headers. You must remove `-DGMX_INSTALL_LEGACY_API=ON` (which was not defined in gromacs 2019). For GPU, use `-DGMX_GPU=ON` instead of `-DGMX_GPU=CUDA`. (and don't forget to `module load modtree/gpu`)
 
 ### Install GROMACS 2023
 
