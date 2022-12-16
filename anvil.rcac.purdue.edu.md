@@ -8,6 +8,8 @@ Then, consider the following attempt at a recipe.
 
 For binaries that link to CUDA, the `modtree/gpu` tools need to be active. You will get run-time linking errors if you have `modtree/cpu` or no modtree module loaded when trying to dynamically load CUDA-enabled libraries.
 
+Further, if you are using any `regular` node on Anvil (such as `shared` and `wholenode`), you must use `modtree/cpu` and build a CPU-enabled GROMACS.
+
 ### GPU compatible toolchain
 
 See https://www.rcac.purdue.edu/knowledge/anvil/software/compile/nvidiagpu
