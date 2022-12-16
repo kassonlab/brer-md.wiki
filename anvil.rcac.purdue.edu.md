@@ -149,6 +149,8 @@ pip install --no-cache-dir 'gmxapi~=0.3'
 ```
 
 On Anvil, I find I have to double-escape certain types of version identifiers. E.g. `pip download gmxapi'\<0.4'`.
+
+If you are installing GROMACS 2019, you must use gmxapi~=0.0.7.
 ### Install gmxapi 0.4.x
 
 *TBD*
