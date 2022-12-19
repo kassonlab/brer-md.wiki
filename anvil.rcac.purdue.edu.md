@@ -51,11 +51,13 @@ pip install mpi4py
 
 #### Notes
 
-Don't forget to first `module load modtree/gpu`, then `module use $HOME/privatemodules` and `module load conda-env/brer-test-py3.8.8`!
+Don't forget to first `module load modtree/gpu`, *then* `module use $HOME/privatemodules` and `module load conda-env/brer-test-py3.8.8`!
 
 The default `/usr/bin/cmake` is broken, at least when `modtree/gpu` is loaded. Do `module load cmake`.
 
 The `fftw` module disappears when you `module load modtree/gpu`, so we will use `GMX_BUILD_OWN_FFTW=ON`.
+
+There is a module for `hwloc/1.11.13` but not for the version 2.5 that is installed in the same directory. The Anvil-provided gromacs 2021 build uses hwloc 2.5, so we will, too. By using the `CMAKE_PREFIX_PATH` instead of `module load`, this also should mean that we don't need to do extra `module load` at run time.
 
 ### Install GROMACS 2022
 ```
@@ -76,8 +78,7 @@ The following example names the installation according to some key aspects of it
 * GROMACS version
 
 ```
-module load cmake
-cmake .. -DCMAKE_INSTALL_PREFIX=$PROJECT/gromacs2022-tmpi-gpu -DGMX_THREAD_MPI=ON -DGMX_INSTALL_LEGACY_API=ON -DGMX_GPU=CUDA -DGMX_BUILD_OWN_FFTW=ON
+cmake .. -DCMAKE_INSTALL_PREFIX=$PROJECT/gromacs2022-tmpi-gpu -DGMX_THREAD_MPI=ON -DGMX_INSTALL_LEGACY_API=ON -DGMX_GPU=CUDA -DGMX_BUILD_OWN_FFTW=ON -DGMX_HWLOC=ON -DCMAKE_PREFIX_PATH="/apps/spack/anvil/apps/hwloc/2.5.0-gcc-11.2.0-zzxt6un"
 # Tell cmake to run either `make` or `ninja` with 10 processes.
 cmake --build . --target install -- -j10
 ```
@@ -134,6 +135,16 @@ In the `cmake` configuration line, you will need to explicitly set `-DGMXAPI=ON`
 For GPU (ref https://manual.gromacs.org/2019-current/install-guide/index.html#cuda-gpu-acceleration):
 * use `-DGMX_GPU=ON` instead of `-DGMX_GPU=CUDA`. (and don't forget to `module load modtree/gpu`)
 * explicitly specify the A100 CUDA compute level (ref https://www.rcac.purdue.edu/knowledge/anvil/architecture#specialized_nodes) with `-DGMX_CUDA_TARGET_COMPUTE=80` to get around an inflexibility in the gromacs 2019 build system.
+
+#### Example for thread-MPI CPU
+
+```
+module purge
+module load modtree/cpu
+cmake .. -DCMAKE_INSTALL_PREFIX=$PROJECT/gromacs2019-tmpi-cpu -DGMX_THREAD_MPI=ON  -DGMXAPI=ON -DGMX_BUILD_OWN_FFTW=ON -DCMAKE_C_COMPILER=`which gcc` -DCMAKE_CXX_COMPILER=`which g++` -DGMX_HWLOC=ON -DCMAKE_PREFIX_PATH="/apps/spack/anvil/apps/hwloc/2.5.0-gcc-11.2.0-zzxt6un"
+make -j10
+make -j10 install
+```
 
 ### Install GROMACS 2023
 
