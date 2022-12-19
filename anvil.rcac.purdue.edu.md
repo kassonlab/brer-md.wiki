@@ -1,5 +1,7 @@
 At least some of the Python installations on Anvil are a bit weird and don't work right with Python venvs. The admins suggest *anaconda* plus some custom local tools.
 
+# The Anaconda approach
+
 Please read https://www.rcac.purdue.edu/knowledge/anvil/run/examples/apps/python/packages!
 
 Then, consider the following attempt at a recipe.
@@ -210,3 +212,13 @@ See also https://pip.pypa.io/en/stable/topics/vcs-support/#git
 ### Interactive test
 
 ### slurm job script
+
+# The non-conda approach
+
+The environment module system on anvil adds a bunch of stuff to PYTHONPATH (and other environment variables) that subvert normal/expected behavior of software environment management schemes like `venv` Python virtual environments.
+
+It may be okay to truncate some of these `module` managed environment variables.
+
+Note: normally, we would want system-provided binaries for things like `mpi4py` or accelerated math libraries, but the admins indicate that `pip install mpi4py` should build a usable package. (See https://www.rcac.purdue.edu/knowledge/anvil/run/examples/apps/python/packages)
+
+So that's what we'll do... *TBD*
