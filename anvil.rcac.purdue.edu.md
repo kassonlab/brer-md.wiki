@@ -302,3 +302,16 @@ It may be okay to truncate some of these `module` managed environment variables.
 Note: normally, we would want system-provided binaries for things like `mpi4py` or accelerated math libraries, but the admins indicate that `pip install mpi4py` should build a usable package. (See https://www.rcac.purdue.edu/knowledge/anvil/run/examples/apps/python/packages)
 
 So that's what we'll do... *TBD*
+
+## Attempt 1
+
+Get a functioning venv without a polluted PYTHONPATH.
+
+```
+mkdir $HOME/venvs
+module load python
+python -m venv $HOME/venvs/gmx19-tmpi-cpu
+python -m venv --upgrade-deps $HOME/venvs/gmx19-tmpi-cpu
+module unload python
+. $HOME/venvs/gmx19-tmpi-cpu/bin/activate
+```
