@@ -138,7 +138,17 @@ For GPU (ref https://manual.gromacs.org/2019-current/install-guide/index.html#cu
 * use `-DGMX_GPU=ON` instead of `-DGMX_GPU=CUDA`. (and don't forget to `module load modtree/gpu`)
 * explicitly specify the A100 CUDA compute level (ref https://www.rcac.purdue.edu/knowledge/anvil/architecture#specialized_nodes) with `-DGMX_CUDA_TARGET_COMPUTE=80` to get around an inflexibility in the gromacs 2019 build system.
 
-#### Example for thread-MPI CPU
+### Example for thread-MPI CPI with hwload 1.11
+
+```
+module purge
+module load modtree/cpu
+cmake .. -DCMAKE_INSTALL_PREFIX=$HOME/gromacs2019-tmpi-cpu -DGMX_THREAD_MPI=ON  -DGMXAPI=ON -DGMX_BUILD_OWN_FFTW=ON -DCMAKE_C_COMPILER=`which gcc` -DCMAKE_CXX_COMPILER=`which g++` -DGMX_HWLOC=ON
+make -j10
+make -j10 install
+```
+
+#### Example for thread-MPI CPU with hwloc 2.5
 
 ```
 module purge
@@ -177,14 +187,8 @@ In the following commands, make sure to update the paths appropriately for your 
 ```
 mkdir build
 cd build
-. $PROJECT/gromacs2019-tmpi-cpu/bin/GMXRC
-gmxapi_DIR=$PROJECT/gromacs2019-tmpi-cpu/share/cmake/gmxapi \
-    cmake ../ -DCMAKE_C_COMPILER=`which gcc` -DCMAKE_CXX_COMPILER=`which g++` \
-    -DPYTHON_INCLUDE_DIR=/home/x-eirrgang/.conda/envs/2021.05-py38/gmx19-tmpi-cpu/include/python3.8 \
-    -DPYTHON_EXECUTABLE=/home/x-eirrgang/.conda/envs/2021.05-py38/gmx19-tmpi-cpu/bin/python \
-    -DPYTHON_LIBRARY=/home/x-eirrgang/.conda/envs/2021.05-py38/gmx19-tmpi-cpu/lib \
-    -DGMXAPI_INSTALL_PATH=/home/x-eirrgang/.conda/envs/2021.05-py38/gmx19-tmpi-cpu/lib/python3.10/site-packages/gmx \
-    -DCMAKE_PREFIX_PATH=/home/x-eirrgang/.conda/envs/2021.05-py38/gmx19-tmpi-cpu -DCMAKE_BUILD_TYPE=Release
+. $HOME/gromacs2019-tmpi-cpu/bin/GMXRC
+gmxapi_DIR=$HOME/gromacs2019-tmpi-cpu/share/cmake/gmxapi cmake .. -DCMAKE_C_COMPILER=`which gcc` -DCMAKE_CXX_COMPILER=`which g++` -DPYTHON_EXECUTABLE=/home/x-eirrgang/.conda/envs/2021.05-py38/gmx19-tmpi-cpu/bin/python -DCMAKE_PREFIX_PATH=/home/x-eirrgang/.conda/envs/2021.05-py38/gmx19-tmpi-cpu -DCMAKE_BUILD_TYPE=Release
 make -j10 install
 ```
 ### Install gmxapi 0.3.x
