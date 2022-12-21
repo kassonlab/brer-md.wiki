@@ -167,6 +167,13 @@ make -j10 install
 ### Install gmxapi 0.0.7
 *work in progress...*
 
+Notes:
+* When `-DCMAKE_BUILD_TYPE=Release`,
+`python -c 'import gmx; gmx.run(gmx.workflow.from_tpr("/home/x-eirrgang/brer-md/src/brer/data/topol.tpr"))'`
+gets a segmentation fault.
+* When `-DCMAKE_BUILD_TYPE=Debug`, the above command runs seemingly normally. However, the brer runner seems to hang at the hardware detection / resource allocation stage.
+* The brer plugin gets segmentation fault when `CMAKE_BUILD_TYPE` is unset.
+
 ```
 module purge
 module load modtree/cpu anaconda
