@@ -305,7 +305,7 @@ So that's what we'll do... *TBD*
 
 ## Attempt 1
 
-Get a functioning venv without a polluted PYTHONPATH.
+Try to get a functioning venv without a polluted PYTHONPATH.
 
 ```
 mkdir $HOME/venvs
@@ -329,3 +329,5 @@ cd build
 gmxapi_DIR=$HOME/gromacs2019-tmpi-cpu/share/cmake/gmxapi cmake .. -DCMAKE_C_COMPILER=`which gcc` -DCMAKE_CXX_COMPILER=`which g++` -DPYTHON_EXECUTABLE=`which python` -DCMAKE_BUILD_TYPE=Release
 make -j10 install
 ```
+
+Seg faults when creating the C++ gmxapi Context for `CMAKE_BUILD_TYPE=Release`. Hangs at GROMACS resource detection with `CMAKE_BUILD_TYPE=Debug`.
