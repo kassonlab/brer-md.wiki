@@ -6,6 +6,8 @@ Please read https://www.rcac.purdue.edu/knowledge/anvil/run/examples/apps/python
 
 Then, consider the following attempt at a recipe.
 
+**WARNING: Anvil tech support has acknowledged library incompatibilities resulting from basic use of the documented approach. I will update as my support ticket progresses.**
+
 ## GPU and CPU binaries are not necessarily compatible!
 
 For binaries that link to CUDA, the `modtree/gpu` tools need to be active. You will get run-time linking errors if you have `modtree/cpu` or no modtree module loaded when trying to dynamically load CUDA-enabled libraries.
@@ -151,6 +153,40 @@ make -j10 install
 *TBD... (should be the same as GROMACS 2022)*
 
 ## gmxapi Python package
+
+### Install gmxapi 0.0.7
+*work in progress...*
+
+```
+module purge
+module load modtree/cpu anaconda
+conda create -n gmx19-tmpi-cpu -y
+conda activate gmx19-tmpi-cpu
+conda install pip
+
+wget https://github.com/kassonlab/gmxapi/archive/refs/tags/v0.0.7.5.tar.gz
+tar xvf v0.0.7.5.tar.gz
+cd gmxapi-0.0.7.5/
+rm -rf pybind11
+git clone -b v2.10 https://github.com/pybind/pybind11.git
+pip install -r requirements.txt
+```
+
+In the following commands, make sure to update the paths appropriately for your virtual environment location and gromacs installation path.
+
+```
+mkdir build
+cd build
+. $PROJECT/gromacs2019-tmpi-cpu/bin/GMXRC
+gmxapi_DIR=$PROJECT/gromacs2019-tmpi-cpu/share/cmake/gmxapi \
+    cmake ../ -DCMAKE_C_COMPILER=`which gcc` -DCMAKE_CXX_COMPILER=`which g++` \
+    -DPYTHON_INCLUDE_DIR=/home/x-eirrgang/.conda/envs/2021.05-py38/gmx19-tmpi-cpu/include/python3.8 \
+    -DPYTHON_EXECUTABLE=/home/x-eirrgang/.conda/envs/2021.05-py38/gmx19-tmpi-cpu/bin/python \
+    -DPYTHON_LIBRARY=/home/x-eirrgang/.conda/envs/2021.05-py38/gmx19-tmpi-cpu/lib \
+    -DGMXAPI_INSTALL_PATH=/home/x-eirrgang/.conda/envs/2021.05-py38/gmx19-tmpi-cpu/lib/python3.10/site-packages/gmx \
+    -DCMAKE_PREFIX_PATH=/home/x-eirrgang/.conda/envs/2021.05-py38/gmx19-tmpi-cpu -DCMAKE_BUILD_TYPE=Release
+make -j10 install
+```
 ### Install gmxapi 0.3.x
 
 ```
