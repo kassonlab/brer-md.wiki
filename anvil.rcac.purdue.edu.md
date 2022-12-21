@@ -269,7 +269,7 @@ git clone https://github.com/kassonlab/brer_plugin.git
 cd brer_plugin/
 mkdir build
 cd build/
-cmake .. -DCMAKE_C_COMPILER=`which gcc` -DCMAKE_CXX_COMPILER=`which g++` -DBUILD_TESTING=OFF -DPYTHON_INCLUDE_DIR=/home/x-eirrgang/.conda/envs/2021.05-py38/gmx19-tmpi-cpu/include/python3.8     -DPYTHON_EXECUTABLE=/home/x-eirrgang/.conda/envs/2021.05-py38/gmx19-tmpi-cpu/bin/python     -DPYTHON_LIBRARY=/home/x-eirrgang/.conda/envs/2021.05-py38/gmx19-tmpi-cpu/lib
+cmake .. -DCMAKE_C_COMPILER=`which gcc` -DCMAKE_CXX_COMPILER=`which g++` -DBUILD_TESTING=OFF  -DPYTHON_EXECUTABLE=/home/x-eirrgang/.conda/envs/2021.05-py38/gmx19-tmpi-cpu/bin/python -DCMAKE_BUILD_TYPE=Release
 make -j8 install
 ```
 
