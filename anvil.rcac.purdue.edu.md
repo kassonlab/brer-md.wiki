@@ -315,3 +315,17 @@ python -m venv --upgrade-deps $HOME/venvs/gmx19-tmpi-cpu
 module unload python
 . $HOME/venvs/gmx19-tmpi-cpu/bin/activate
 ```
+
+```
+wget https://github.com/kassonlab/gmxapi/archive/refs/tags/v0.0.7.5.tar.gz
+tar xvf v0.0.7.5.tar.gz
+cd gmxapi-0.0.7.5/
+rm -rf pybind11
+git clone -b v2.10 https://github.com/pybind/pybind11.git
+pip install -r requirements.txt
+mkdir build
+cd build
+. $HOME/gromacs2019-tmpi-cpu/bin/GMXRC
+gmxapi_DIR=$HOME/gromacs2019-tmpi-cpu/share/cmake/gmxapi cmake .. -DCMAKE_C_COMPILER=`which gcc` -DCMAKE_CXX_COMPILER=`which g++` -DPYTHON_EXECUTABLE=`which python` -DCMAKE_BUILD_TYPE=Release
+make -j10 install
+```
