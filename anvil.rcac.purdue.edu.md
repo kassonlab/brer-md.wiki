@@ -254,6 +254,28 @@ pip install --no-deps --no-build-isolation git+https://github.com/kassonlab/brer
 ```
 See also https://pip.pypa.io/en/stable/topics/vcs-support/#git
 
+## run_brer + brer_plugin
+
+*... work in progress...*
+
+Install brer C++ extension.
+
+```
+git clone https://github.com/kassonlab/brer_plugin.git
+cd brer_plugin/
+mkdir build
+cd build/
+cmake .. -DCMAKE_C_COMPILER=`which gcc` -DCMAKE_CXX_COMPILER=`which g++` -DBUILD_TESTING=OFF -DPYTHON_INCLUDE_DIR=/home/x-eirrgang/.conda/envs/2021.05-py38/gmx19-tmpi-cpu/include/python3.8     -DPYTHON_EXECUTABLE=/home/x-eirrgang/.conda/envs/2021.05-py38/gmx19-tmpi-cpu/bin/python     -DPYTHON_LIBRARY=/home/x-eirrgang/.conda/envs/2021.05-py38/gmx19-tmpi-cpu/lib
+make -j8 install
+```
+
+Install run_brer.
+```
+git clone https://github.com/kassonlab/run_brer.git
+cd run_brer/
+pip install .
+```
+
 ## Running
 
 ### Interactive test
