@@ -142,7 +142,7 @@ For GPU (ref https://manual.gromacs.org/2019-current/install-guide/index.html#cu
 
 ```
 module purge
-module load modtree/cpu
+module load modtree/cpu hwloc
 cmake .. -DCMAKE_INSTALL_PREFIX=$HOME/gromacs2019-tmpi-cpu -DGMX_THREAD_MPI=ON  -DGMXAPI=ON -DGMX_BUILD_OWN_FFTW=ON -DCMAKE_C_COMPILER=`which gcc` -DCMAKE_CXX_COMPILER=`which g++` -DGMX_HWLOC=ON
 make -j10
 make -j10 install
