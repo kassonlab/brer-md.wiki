@@ -175,8 +175,7 @@ gets a segmentation fault.
 * The brer plugin gets segmentation fault when `CMAKE_BUILD_TYPE` is unset.
 
 ```
-module purge
-module load modtree/cpu anaconda
+module load modtree/cpu anaconda cmake
 conda create -n gmx19-tmpi-cpu -y
 conda activate gmx19-tmpi-cpu
 conda install pip
