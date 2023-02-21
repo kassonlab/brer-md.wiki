@@ -6,7 +6,7 @@ Please read https://www.rcac.purdue.edu/knowledge/anvil/run/examples/apps/python
 
 Then, consider the following attempt at a recipe.
 
-**WARNING: Anvil tech support has acknowledged library incompatibilities resulting from basic use of the documented approach. I will update as my support ticket progresses.**
+**WARNING: Anvil tech support has acknowledged library incompatibilities resulting from basic use of the documented approach. I will update as my support ticket progresses. In the mean time, the conda-based suggestions in this document are not consistent. Sections using `conda-env-mod` have linking problems. Sections that do not use `conda-env-mod` are still being refined.**
 
 ## GPU and CPU binaries are not necessarily compatible!
 
@@ -138,7 +138,7 @@ For GPU (ref https://manual.gromacs.org/2019-current/install-guide/index.html#cu
 * use `-DGMX_GPU=ON` instead of `-DGMX_GPU=CUDA`. (and don't forget to `module load modtree/gpu`)
 * explicitly specify the A100 CUDA compute level (ref https://www.rcac.purdue.edu/knowledge/anvil/architecture#specialized_nodes) with `-DGMX_CUDA_TARGET_COMPUTE=80` to get around an inflexibility in the gromacs 2019 build system.
 
-### Example for thread-MPI CPI with hwload 1.11
+### Example for thread-MPI CPI with hwloc 1.x (default)
 
 ```
 module purge
