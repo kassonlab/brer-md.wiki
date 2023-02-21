@@ -193,8 +193,7 @@ In the following commands, make sure to update the paths appropriately for your 
 ```
 mkdir build
 cd build
-. $HOME/gromacs2019-tmpi-cpu/bin/GMXRC
-gmxapi_DIR=$HOME/gromacs2019-tmpi-cpu/share/cmake/gmxapi cmake .. -DCMAKE_C_COMPILER=`which gcc` -DCMAKE_CXX_COMPILER=`which g++` -DPYTHON_EXECUTABLE=/home/x-eirrgang/.conda/envs/2021.05-py38/gmx19-tmpi-cpu/bin/python -DCMAKE_PREFIX_PATH=/home/x-eirrgang/.conda/envs/2021.05-py38/gmx19-tmpi-cpu -DCMAKE_BUILD_TYPE=Release
+gmxapi_DIR=$HOME/gromacs2019-tmpi-cpu/share/cmake/gmxapi cmake .. -DCMAKE_C_COMPILER=`which gcc` -DCMAKE_CXX_COMPILER=`which g++` -DPYTHON_EXECUTABLE=`which python` -DCMAKE_PREFIX_PATH=$CONDA_ENVS_PATH -DCMAKE_BUILD_TYPE=Release
 make -j10 install
 ```
 ### Install gmxapi 0.3.x
