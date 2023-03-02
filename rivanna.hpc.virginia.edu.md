@@ -2,19 +2,81 @@
 
 One of the main HPC environments used for development and testing of the [brer](https://github.com/kassonlab/brer_plugin) and [run_brer](https://github.com/kassonlab/run_brer) packages is [rivanna](https://www.rc.virginia.edu/userinfo/rivanna/overview/) at the University of Virginia.
 
-## WARNING (out of date)
-
-The following page was borrowed from the run_brer repo and probably needs some updates. (Please contribute!)
-
 # Recipes for software stacks
 
 There does not seem to be a self-consistent Python installation and compiler toolchain for CUDA-enabled GROMACS 2019 and mpi4py+gmxapi. Sorry.
+
+## GROMACS 2023
+
+**TODO: document the GPU-enabled path that rivanna users are more likely to want**
+
+**TODO: try to determine whether thread-MPI or MPI GROMACS is preferable on rivanna with/without GPU**
+
+### `modules-rivanna`
+
+I put this file in my home directory and "source"
+
+```shell
+module load gcc/9.2.0 cuda/11.0.228 openmpi/3.1.6 python/3.8.8 cmake/3.23.3 openblas/0.3.7 scalapack/2.1.0 fftw/3.3.8
+```
+### `build-gromacs2023.sh`
+
+wget ftp://ftp.gromacs.org/gromacs/gromacs-2023.tar.gz
+
+```shell
+. $HOME/modules-rivanna
+module load ninja
+mkdir gromacs
+cd gromacs
+wget ftp://ftp.gromacs.org/gromacs/gromacs-2023.tar.gz
+tar zxvf gromacs-2023.tar.gz
+cd gromacs-2023
+mkdir build
+cd build
+cmake .. -DCMAKE_INSTALL_PREFIX=$HOME/install/gromacs2023-mpi \
+    -DGMX_INSTALL_LEGACY_API=ON \
+    -DGMX_MPI=ON \
+    -G Ninja
+cmake --build . --target install
+```
+
+### virtual environment
+
+I already loaded the python 3.8 environment module.
+
+```shell
+python -m venv gmx23_mpi
+. gmx23_mpi/bin/activate
+python -m pip install --upgrade pip setuptools wheel
+```
+
+### gmxapi
+with the above venv active,
+
+```shell
+. $HOME/install/gromacs2023-mpi/bin/GMXRC
+pip cache remove gmxapi
+pip install gmxapi
+```
+
+### brer
+
+With the above venv active, and the GMXRC sourced,
+
+```shell
+pip cache remove brer-md
+pip install --pre brer-md
+```
+
+## WARNING (out of date)
+
+The following page was borrowed from the run_brer repo and probably needs some updates. (Please contribute!)
 
 ## GROMACS 2022
 
 ### `modules-rivanna`
 
-I put this file in my home directory and "source
+I put this file in my home directory and "source"
 
 ```shell
 module load gcc/9.2.0 cuda/11.0.228 openmpi/3.1.6 python/3.8.8
