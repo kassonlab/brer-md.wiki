@@ -293,15 +293,25 @@ pip install .
 
 # The non-conda approach
 
-The environment module system on anvil adds a bunch of stuff to PYTHONPATH (and other environment variables) that subvert normal/expected behavior of software environment management schemes like `venv` Python virtual environments.
+<s>The environment module system on anvil adds a bunch of stuff to PYTHONPATH (and other environment variables) that subvert normal/expected behavior of software environment management schemes like `venv` Python virtual environments.</s>
 
-It may be okay to truncate some of these `module` managed environment variables.
+<s>It may be okay to truncate some of these `module` managed environment variables.</s>
+
+UPDATE: Geoffrey Lentner at Anvil support says that the appropriate MO here is
+```
+module load modtree/cpu fftw cmake
+module load python
+python -m venv env_name
+module unload python
+. env_name/bin/activate
+```
+... and proceed.
 
 Note: normally, we would want system-provided binaries for things like `mpi4py` or accelerated math libraries, but the admins indicate that `pip install mpi4py` should build a usable package. (See https://www.rcac.purdue.edu/knowledge/anvil/run/examples/apps/python/packages)
 
 So that's what we'll do... *TBD*
 
-## Attempt 1
+## GROMACS 2019 Attempt 1
 
 Try to get a functioning venv without a polluted PYTHONPATH.
 
