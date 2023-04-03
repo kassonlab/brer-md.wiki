@@ -339,3 +339,40 @@ make -j10 install
 ```
 
 Seg faults when creating the C++ gmxapi Context for `CMAKE_BUILD_TYPE=Release`. Hangs at GROMACS resource detection with `CMAKE_BUILD_TYPE=Debug`.
+
+## GROMACS 2022.4
+Build and install gromacs.
+```
+module load modtree/cpu fftw cmake
+#...
+cmake .. -DCMAKE_INSTALL_PREFIX=$HOME/gromacs2022-ompi -DGMX_INSTALL_LEGACY_API=ON  -DGMX_HWLOC=ON -DBUILD_SHARED_LIBS=ON -DGMX_PREFER_STATIC_LIBS=ON -DGMXAPI=ON -DGMX_MPI=on
+make -j10 install
+. $HOME/gromacs2022-ompi/bin/activate
+```
+
+Prepare the Python environment
+```
+module load python
+python -m venv env_name
+module unload python
+. env_name/bin/activate
+pip install --upgrade pip setuptools pytest
+```
+
+Install gmxapi python package. If the environment is not fresh, first `pip cache purge`. Then `pip install gmxapi` should work. The pytest test suite is bundled with the source distribution.
+
+Get the brer-md sources from the brer repo to get the complete test suite.
+```
+wget https://github.com/kassonlab/brer-md/archive/refs/heads/main.tar.gz
+tar xvf main.tar.gz
+pip install ./brer-md-main
+cd brer-md-main/tests
+pytest .
+```
+
+The brer-md package builds and installs, but pytest dies abruptly in `test_run_config.py::test_run_config` with no output.
+
+Normally, it might be helpful to add some more verbosity to pytest, but that hasn't helped me yet:
+```
+pytest -rA -l --log-cli-level debug ./test_run_config.py::test_run_config
+```
