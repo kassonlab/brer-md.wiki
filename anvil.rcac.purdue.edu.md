@@ -347,7 +347,7 @@ module load modtree/cpu fftw cmake
 #...
 cmake .. -DCMAKE_INSTALL_PREFIX=$HOME/gromacs2022-ompi -DGMX_INSTALL_LEGACY_API=ON  -DGMX_HWLOC=ON -DBUILD_SHARED_LIBS=ON -DGMX_PREFER_STATIC_LIBS=ON -DGMXAPI=ON -DGMX_MPI=on
 make -j10 install
-. $HOME/gromacs2022-ompi/bin/activate
+. $HOME/gromacs2022-ompi/bin/GMXRC
 ```
 
 Prepare the Python environment
