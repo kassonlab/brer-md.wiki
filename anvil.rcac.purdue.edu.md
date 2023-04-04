@@ -1,5 +1,7 @@
 At least some of the Python installations on Anvil are a bit weird and don't work right with Python venvs. The admins suggest *anaconda* plus some custom local tools.
 
+**Under revision: https://hackmd.io/@uvaerici/HJ_LQjFZ2/edit**
+
 # The Anaconda approach
 
 Please read https://www.rcac.purdue.edu/knowledge/anvil/run/examples/apps/python/packages!
