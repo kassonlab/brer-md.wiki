@@ -359,7 +359,7 @@ module unload python
 pip install --upgrade pip setuptools pytest
 ```
 
-Install gmxapi python package. If the environment is not fresh, first `pip cache purge`. Then `pip install gmxapi` should work. The pytest test suite is bundled with the source distribution.
+Install gmxapi python package. If the environment is not fresh, first `pip cache purge`. Then `pip install gmxapi` should work. (The pytest test suite is bundled with the source distribution. Regular `pytest` suite ran fine for me on the login node. I have not tried the multi-process test suite in an MPI context yet.)
 
 Get the brer-md sources from the brer repo to get the complete test suite.
 ```
