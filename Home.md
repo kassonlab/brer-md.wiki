@@ -3,5 +3,7 @@ The brer-md wiki hosts some rough content beyond the scope of the package docume
 
 ## Build support for specific HPC systems
 
-* [[rivanna.hpc.virginia.edu]]
 * [[anvil.rcac.purdue.edu]]
+* [[dardel.pdc.kth.se]]
+* [[rivanna.hpc.virginia.edu]]
+
