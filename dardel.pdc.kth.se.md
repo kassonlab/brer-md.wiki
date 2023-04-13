@@ -6,6 +6,9 @@ a Cray environment at PDC, Sweden.
 
 Note: On Cray systems, it can be a problem to try to build software (including auto-detecting hardware) on a login node instead of during a compute job. Tests will fail with srun errors. Importing compiled Python modules will probably fail with something like
 ```
+$ . $HOME/install/gromacs23-mpi/bin/GMXRC
+$ pip install --no-build-isolation gmxapi
+$ python
 >>> import gmxapi._gmxapi
 Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
@@ -46,6 +49,10 @@ mkdir build
 cd build
 cmake .. -DCMAKE_INSTALL_PREFIX=$HOME/install/gromacs23-mpi -DGMX_MPI=ON -DGMX_HWLOC=ON -DGMX_INSTALL_LEGACY_API=ON
 cmake --build . --target install -- -j10
+cd ..; cd ..
+
+. $HOME/install/gromacs23-mpi/bin/GMXRC
+pip install --no-build-isolation gmxapi
 ```
 
 ### GPU
