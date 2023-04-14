@@ -93,6 +93,8 @@ pytest gromacs-2023/python_packaging/gmxapi/test
 Note that full MPI testing looks something more like
 `${MPIEXEC_EXECUTABLE} -n 4 ${PYTHON_EXECUTABLE} -m mpi4py -m pytest -x -rA -l --log-cli-level ERROR ${CMAKE_CURRENT_SOURCE_DIR}`
 
+There may be a handful of commits in the main brer repo that aren't yet on test.pypi.org, so go ahead and get the source archive (which conveniently includes all the test stuff, too).
+
 ```
 wget https://github.com/kassonlab/brer-md/archive/refs/heads/main.tar.gz
 tar xvf main.tar.gz
