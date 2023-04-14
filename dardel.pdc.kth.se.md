@@ -85,7 +85,21 @@ cmake --build . --target install -- -j10
 cd ..; cd ..
 
 . $HOME/install/gromacs23-mpi/bin/GMXRC
+pip cache remove gmxapi
 pip install --no-build-isolation gmxapi
+pytest gromacs-2023/python_packaging/gmxapi/test
+```
+
+Note that full MPI testing looks something more like
+`${MPIEXEC_EXECUTABLE} -n 4 ${PYTHON_EXECUTABLE} -m mpi4py -m pytest -x -rA -l --log-cli-level ERROR ${CMAKE_CURRENT_SOURCE_DIR}`
+
+```
+wget https://github.com/kassonlab/brer-md/archive/refs/heads/main.tar.gz
+tar xvf main.tar.gz
+pip cache remove brer_md
+pip install ./brer-md-main
+cd brer-md-main/tests
+pytest .
 ```
 
 ### GPU
