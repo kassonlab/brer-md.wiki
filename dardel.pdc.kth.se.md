@@ -2,7 +2,7 @@
 
 ## Tool chains
 
-Ref: https://www.pdc.kth.se/support/documents/basics/quickstartdardel.html#the-cray-programming-environment
+Reference PDC docs on the [cray programming environment](https://www.pdc.kth.se/support/documents/basics/quickstartdardel.html#the-cray-programming-environment)
 
 Normally, we would probably want:
 * PrgEnv-cray (default)
@@ -16,13 +16,12 @@ The [provided GROMACS module](https://www.pdc.kth.se/software/software/GROMACS/c
 (`module load PDC/22.06` and then either `gromacs/2023-cpeGNU-22.06` or `gromacs/2023-cpeGNU-22.06-gpu`) **does not** provide the gmxapi support library or legacy headers (needed for pluggable restraints).
 This module provides multiple gromacs installations, though, and would [confuse CMake](https://gitlab.com/gromacs/gromacs/-/issues/4334), anyway.
 
-We may make reference to: https://www.pdc.kth.se/software/software/GROMACS/cpe22.06/2023-cpeGNU-22.06/index_building.html
-
-This indicates a preference for a non-default (cpeGNU) toolchain. (*TBD:* I have sent an email to ask why this seemed appropriate to the admins.)
+We may make reference to the [easybuild recipe](https://www.pdc.kth.se/software/software/GROMACS/cpe22.06/2023-cpeGNU-22.06/index_building.html)
+It indicates a preference for a non-default (cpeGNU) toolchain. (*TBD:* I have sent an email to ask why this seemed appropriate to the admins.)
 
 Also note that the provided installation was built with `craype-hugepages8M` loaded.
 
-The GPU build has even more interesting stuff to consider: https://github.com/PDC-support/PDC-SoftwareStack/blob/master/easybuild/easyconfigs/g/gromacs-2023-cpeGNU-22.06-gpu.eb
+The [GPU build recipe](https://github.com/PDC-support/PDC-SoftwareStack/blob/master/easybuild/easyconfigs/g/gromacs-2023-cpeGNU-22.06-gpu.eb) has even more interesting stuff to consider.
 
 Or we might prefer to try to [extend their Spack environment](https://www.pdc.kth.se/support/documents/software_development/spack.html).
 
