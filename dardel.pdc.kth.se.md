@@ -13,13 +13,14 @@ Suggest:
 All of the above should be loaded automatically with `module load PDC`.
 
 Consider instead the [provided GROMACS module](https://www.pdc.kth.se/software/software/GROMACS/cpe22.06/2023-cpeGNU-22.06/index_using.html).
+(`module load PDC/22.06` and then either `gromacs/2023-cpeGNU-22.06` or `gromacs/2023-cpeGNU-22.06-gpu`.)
 However, note that this module provides multiple gromacs installations, and may [confuse CMake](https://gitlab.com/gromacs/gromacs/-/issues/4334).
 
 Also note: https://www.pdc.kth.se/software/software/GROMACS/cpe22.06/2023-cpeGNU-22.06/index_building.html
 
 ## Allocation
 
-Eric (ervi) has access under project SNIC 2021/3-26. Need to figure out how that translates to a `-A` allocation identifier...
+Eric (ervi) has access under project SNIC 2021/3-26. I _think_ this translates to `-A snic2022-6-381` for job submission...
 
 I have [not found documentation](https://www.pdc.kth.se/support/documents/run_jobs/job_scheduling.html#dardel-partitions) about GPU nodes. 
 
