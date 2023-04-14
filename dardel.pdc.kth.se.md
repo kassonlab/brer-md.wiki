@@ -1,4 +1,29 @@
-a Cray environment at PDC, Sweden.
+[Dardel](https://www.pdc.kth.se/hpc-services/computing-systems/dardel-1.1043529) is a [Cray environment](https://www.pdc.kth.se/support/documents/basics/quickstartdardel.html#the-cray-programming-environment) at PDC, Sweden.
+
+## Tool chains
+
+Ref: https://www.pdc.kth.se/support/documents/basics/quickstartdardel.html#the-cray-programming-environment
+
+Suggest:
+* PrgEnv-cray (default)
+* cray-libsci
+* cray-fftw
+* cray-mpich
+
+All of the above should be loaded automatically with `module load PDC`.
+
+Consider instead the [provided GROMACS module](https://www.pdc.kth.se/software/software/GROMACS/cpe22.06/2023-cpeGNU-22.06/index_using.html).
+However, note that this module provides multiple gromacs installations, and may [confuse CMake](https://gitlab.com/gromacs/gromacs/-/issues/4334).
+
+Also note: https://www.pdc.kth.se/software/software/GROMACS/cpe22.06/2023-cpeGNU-22.06/index_building.html
+
+## Allocation
+
+Eric (ervi) has access under project SNIC 2021/3-26. Need to figure out how that translates to a `-A` allocation identifier...
+
+I have [not found documentation](https://www.pdc.kth.se/support/documents/run_jobs/job_scheduling.html#dardel-partitions) about GPU nodes. 
+
+[Building for AMD GPUs](https://www.pdc.kth.se/support/documents/software_development/development_gpu.html#build-and-run-examples) indicates there is a `gpu` partition, but I don't know what the node resources are or how scheduling works.
 
 ## GROMACS 2023, gmxapi 0.4.1, brer-md, Python 3.9
 
