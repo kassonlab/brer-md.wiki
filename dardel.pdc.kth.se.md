@@ -12,11 +12,11 @@ Suggest:
 
 All of the above should be loaded automatically with `module load PDC`.
 
-Consider instead the [provided GROMACS module](https://www.pdc.kth.se/software/software/GROMACS/cpe22.06/2023-cpeGNU-22.06/index_using.html).
-(`module load PDC/22.06` and then either `gromacs/2023-cpeGNU-22.06` or `gromacs/2023-cpeGNU-22.06-gpu`.)
-However, note that this module provides multiple gromacs installations, and may [confuse CMake](https://gitlab.com/gromacs/gromacs/-/issues/4334).
+The [provided GROMACS module](https://www.pdc.kth.se/software/software/GROMACS/cpe22.06/2023-cpeGNU-22.06/index_using.html)
+(`module load PDC/22.06` and then either `gromacs/2023-cpeGNU-22.06` or `gromacs/2023-cpeGNU-22.06-gpu`) **does not** provide the gmxapi support library or legacy headers (needed for pluggable restraints).
+This module provides multiple gromacs installations, though, and would [confuse CMake](https://gitlab.com/gromacs/gromacs/-/issues/4334), anyway.
 
-Also note: https://www.pdc.kth.se/software/software/GROMACS/cpe22.06/2023-cpeGNU-22.06/index_building.html
+We may make reference to: https://www.pdc.kth.se/software/software/GROMACS/cpe22.06/2023-cpeGNU-22.06/index_building.html
 
 ## Allocation
 
