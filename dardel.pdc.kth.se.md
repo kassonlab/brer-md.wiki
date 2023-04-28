@@ -25,16 +25,6 @@ The [GPU build recipe](https://github.com/PDC-support/PDC-SoftwareStack/blob/mas
 
 Or we might prefer to try to [extend their Spack environment](https://www.pdc.kth.se/support/documents/software_development/spack.html).
 
-## Allocation
-
-Eric (ervi) has access under project SNIC 2021/3-26. I _think_ this translates to `-A snic2022-6-381` for job submission...
-
-I have [not found documentation](https://www.pdc.kth.se/support/documents/run_jobs/job_scheduling.html#dardel-partitions) about GPU nodes. 
-
-[Building for AMD GPUs](https://www.pdc.kth.se/support/documents/software_development/development_gpu.html#build-and-run-examples) indicates there is a `gpu` partition, but I don't know what the node resources are or how scheduling works.
-
-## GROMACS 2023, gmxapi 0.4.1, brer-md, Python 3.9
-
 ### MPI
 
 Note: On Cray systems, it can be a problem to try to build software (including auto-detecting hardware) on a login node instead of during a compute job. Tests will fail with srun errors. Importing compiled Python modules will probably fail with something like
@@ -47,17 +37,30 @@ Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
 ImportError: /opt/cray/pe/lib64/libsci_cray_mp.so.5: cannot allocate memory in static TLS block
 ```
+This error can be avoided by setting `LD_PRELOAD=/opt/cray/pe/lib64/cce/libcraymp.so.1`, but it is not clear to me why this should be necessary (why it isn't set by default, for instance, and what its actual affect is).
 
-## Get an interactive job
+## Allocation
 
-eirrgang has not done this yet...
+Eric (ervi) has access under project SNIC 2021/3-26. This translates to `-A snic2022-3-22` for job submission, according to `projinfo`.
 
-## Prepare the environment
+The GPU nodes are [not well documented](https://www.pdc.kth.se/support/documents/run_jobs/job_scheduling.html#dardel-partitions) but [Building for AMD GPUs](https://www.pdc.kth.se/support/documents/software_development/development_gpu.html#build-and-run-examples) indicates there is a `gpu` partition accessible with `-p gpu`
+
+### Interactive jobs
+
+Interactive jobs aren't really interactive. You don't get an interactive shell on a compute node. Rather, you can get a job allocation with `salloc` and you drop into a subshell on the same node with a bunch of environment variable updates. Then you can run `srun ...` until your allocation times out or you `exit`.
+
+## GROMACS 2023, gmxapi 0.4.1rc2, brer-md, Python 3.9
+
+### Prepare the environment
+
+Make sure to get the mpi4py provided by the sysadmins! Use `--system-site-packages`.
 
 ```shell
 module load cray-python/3.9.12.1 PDC/22.06 cmake/3.23.0 cray-fftw/3.3.10.1
-python -m venv --system-site-packages py39mpi23
-. py39mpi23/bin/activate
+python -m venv --system-site-packages ~/py39mpi23
+. ~/py39mpi23/bin/activate
+python -m ensurepip
+python -m pip install --upgrade pip
 ```
 
 Warning: if you do additional `module` load/unload commands, your Python virtual environment will probably get confused, and you may have to `deactivate; . ~/py39mpi23/bin/activate` again. However, that might also break other module environments, requiring `module unload cmake; module load cmake/3.23.0` again.
@@ -69,15 +72,15 @@ pip install --upgrade pybind11
 
 The Cray MPICH version with this tool chain seems to be mpich 8.1.17. The system-provided mpi4py seems to be built with a slightly older version, but I expect it will be compatible.
 
-## Build and test the software
+### Build and test the software
 
 ```shell
 mkdir software
 cd software
 
-wget ftp://ftp.gromacs.org/gromacs/gromacs-2023.tar.gz
-tar xvf gromacs-2023.tar.gz
-cd gromacs-2023
+wget ftp://ftp.gromacs.org/gromacs/gromacs-2023.1.tar.gz
+tar xvf gromacs-2023.1.tar.gz
+cd gromacs-2023.1
 mkdir build
 cd build
 cmake .. -DCMAKE_INSTALL_PREFIX=$HOME/install/gromacs23-mpi -DGMX_MPI=ON -DGMX_HWLOC=ON -DGMX_INSTALL_LEGACY_API=ON
