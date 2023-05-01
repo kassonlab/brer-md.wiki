@@ -45,10 +45,9 @@ export SOURCES=$PROJECT/sources
 export GROMACS_SRC=$SOURCES/gromacs-v2023.1
 export GMXAPI_SRC=$SOURCES/gmxapi-0.4.1rc2
 export BRER_SRC=$SOURCES/brer-md-2.0.0b9
-export PREFIX=$PROJECT/install-tmpi
-. $PREFIX/modules.sh
 # config specific
-export GROMACS_DIR=$PREFIX/gromacs23-tmpi/
+export PREFIX=$PROJECT/install
+. $PREFIX/modules.sh
 . ~/py39tmpi23/bin/activate
 ```
 
@@ -62,15 +61,14 @@ export PROJECT=/cfs/klemming/projects/snic/membrane-infection
 export SOURCES=$PROJECT/sources
 export GMXAPI_SRC=$SOURCES/gmxapi-0.4.1rc2
 export BRER_SRC=$SOURCES/brer-md-2.0.0b9
-export PREFIX=$PROJECT/install-tmpi
+export PREFIX=$PROJECT/install
 . $PREFIX/modules.sh
 . ~/py39tmpi23/bin/activate
 
 # gmxapi test
 srun -n 1 -c 4 `which python` -m pytest -x -rA -l --log-cli-level debug $GMXAPI_SRC/test
 # brer test
-cd $BRER_SRC/tests
-srun -n 1 -c 4 `which python` -m pytest .
+srun -n 1 -c 4 `which python` -m pytest $BRER_SRC/tests
 ```
 
 Sample test job: 2 procs, 8 cores
@@ -83,13 +81,13 @@ export PROJECT=/cfs/klemming/projects/snic/membrane-infection
 export SOURCES=$PROJECT/sources
 export GMXAPI_SRC=$SOURCES/gmxapi-0.4.1rc2
 export BRER_SRC=$SOURCES/brer-md-2.0.0b9
-export PREFIX=$PROJECT/install-tmpi
+export PREFIX=$PROJECT/install
 . $PREFIX/modules.sh
 . ~/py39tmpi23/bin/activate
 
 # gmxapi test
 srun -n 2 -c 4 `which python` -m mpi4py -m pytest -x -rA -l $GMXAPI_SRC/test
-# brer-md needs more testing
+# brer-md needs more testing wrt MPI ensembles.
 ```
 
 
@@ -252,12 +250,11 @@ exit
 
 ```shell
 pip install --no-build-isolation $BRER_SRC
-```
-
-Oops. A necessary file is missing from the latest source distribution archive.
-```shell
-cd $BRER_SRC/tests
-wget https://raw.githubusercontent.com/kassonlab/brer-md/main/tests/conftest.py
+# Alternatively, build a wheel for future reuse.
+pip install -r $BRER_SRC/requirements.txt
+pip install build
+python -m build --wheel -n $BRER_SRC
+cp $BRER_SRC/dist/*whl $GROMACS_DIR/share
 ```
 
 This ran in 2 minutes for me.
