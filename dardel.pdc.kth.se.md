@@ -39,7 +39,7 @@ Subsequent usage (include the following in job scripts):
 ```shell
 # generic
 export PROJECT=/cfs/klemming/projects/snic/membrane-infection
-export SOURCES=$PROJECT/sources
+export SOURCES=/cfs/klemming/home/e/ervi/sources
 export GROMACS_SRC=$SOURCES/gromacs-v2023.1
 export GMXAPI_SRC=$SOURCES/gmxapi-0.4.1rc2
 export BRER_SRC=$SOURCES/brer-md-2.0.0b9
@@ -56,7 +56,7 @@ Sample test job: 1 proc, 4 cores
 #SBATCH -A snic2022-3-22
 #SBATCH -p shared
 export PROJECT=/cfs/klemming/projects/snic/membrane-infection
-export SOURCES=$PROJECT/sources
+export SOURCES=/cfs/klemming/home/e/ervi/sources
 export GMXAPI_SRC=$SOURCES/gmxapi-0.4.1rc2
 export BRER_SRC=$SOURCES/brer-md-2.0.0b9
 export PREFIX=$PROJECT/install
@@ -76,7 +76,7 @@ Sample test job: 2 procs, 8 cores
 #SBATCH -A snic2022-3-22
 #SBATCH -p shared
 export PROJECT=/cfs/klemming/projects/snic/membrane-infection
-export SOURCES=$PROJECT/sources
+export SOURCES=/cfs/klemming/home/e/ervi/sources
 export GMXAPI_SRC=$SOURCES/gmxapi-0.4.1rc2
 export BRER_SRC=$SOURCES/brer-md-2.0.0b9
 export PREFIX=$PROJECT/install
