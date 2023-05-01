@@ -53,6 +53,8 @@ Interactive jobs aren't really interactive. You don't get an interactive shell o
 
 ## Get the sources
 
+**Provisional: we hit a maximum number of files, so I'm currently sharing `SOURCES=/cfs/klemming/home/e/ervi/sources` instead.**
+
 ```shell
 umask 0002
 mkdir -p /cfs/klemming/projects/snic/membrane-infection/sources
