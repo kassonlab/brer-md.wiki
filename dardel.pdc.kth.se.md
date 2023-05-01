@@ -33,8 +33,8 @@ python -m ensurepip
 python -m pip install --upgrade pip
 pip install --upgrade setuptools wheel
 pip install --upgrade pybind11 pytest
-pip install --no-build-isolation $GROMACS_DIR/share/gmxapi-0.4.1rc2.whl
-pip install --no-build-isolation $GROMACS_DIR/share/brer-md-2.0.0b9.whl
+pip install --no-build-isolation $GROMACS_DIR/share/gmxapi-0.4.1rc2-cp39-cp39-linux_x86_64.whl
+pip install --no-build-isolation $GROMACS_DIR/share/brer_md-2.0.0b9-cp39-cp39-linux_x86_64.whl
 ```
 
 Subsequent usage (include the following in job scripts):
