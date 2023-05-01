@@ -2,86 +2,6 @@
 
 [Dardel](https://www.pdc.kth.se/hpc-services/computing-systems/dardel-1.1043529) is a [Cray environment](https://www.pdc.kth.se/support/documents/basics/quickstartdardel.html#the-cray-programming-environment) at PDC, Sweden.
 
-## Tool chains
-
-Reference PDC docs on the [cray programming environment](https://www.pdc.kth.se/support/documents/basics/quickstartdardel.html#the-cray-programming-environment)
-
-Normally, we would probably want:
-* PrgEnv-cray (default)
-* cray-libsci
-* cray-fftw
-* cray-mpich
-
-All of the above are supposedly associated with `module load PDC`, but do not seem to be loaded automatically.
-
-The [provided GROMACS module](https://www.pdc.kth.se/software/software/GROMACS/cpe22.06/2023-cpeGNU-22.06/index_using.html)
-(`module load PDC/22.06` and then either `gromacs/2023-cpeGNU-22.06` or `gromacs/2023-cpeGNU-22.06-gpu`) **does not** provide the gmxapi support library or legacy headers (needed for pluggable restraints).
-This module provides multiple gromacs installations, though, and would [confuse CMake](https://gitlab.com/gromacs/gromacs/-/issues/4334), anyway.
-
-We may make reference to the [easybuild recipe](https://www.pdc.kth.se/software/software/GROMACS/cpe22.06/2023-cpeGNU-22.06/index_building.html)
-It indicates a preference for a non-default (cpeGNU) toolchain. (*TBD:* I have sent an email to ask why this seemed appropriate to the admins.)
-
-Also note that the provided installation was built with `craype-hugepages8M` loaded.
-
-The [GPU build recipe](https://github.com/PDC-support/PDC-SoftwareStack/blob/master/easybuild/easyconfigs/g/gromacs-2023-cpeGNU-22.06-gpu.eb) has even more interesting stuff to consider.
-
-Or we might prefer to try to [extend their Spack environment](https://www.pdc.kth.se/support/documents/software_development/spack.html).
-
-### MPI
-
-Note: On Cray systems, it can be a problem to try to build software (including auto-detecting hardware) on a login node instead of during a compute job. Tests will fail with srun errors. Importing compiled Python modules will probably fail with something like
-```
-$ . $HOME/install/gromacs23-mpi/bin/GMXRC
-$ pip install --no-build-isolation gmxapi
-$ python
->>> import gmxapi._gmxapi
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-ImportError: /opt/cray/pe/lib64/libsci_cray_mp.so.5: cannot allocate memory in static TLS block
-```
-This error can be avoided by setting `LD_PRELOAD=/opt/cray/pe/lib64/cce/libcraymp.so.1`, but it is not clear to me why this should be necessary (why it isn't set by default, for instance, and what its actual affect is).
-
-## Allocation
-
-Eric (ervi) has access under project SNIC 2021/3-26. This translates to `-A snic2022-3-22` for job submission, according to `projinfo`.
-
-The GPU nodes are [not well documented](https://www.pdc.kth.se/support/documents/run_jobs/job_scheduling.html#dardel-partitions) but [Building for AMD GPUs](https://www.pdc.kth.se/support/documents/software_development/development_gpu.html#build-and-run-examples) indicates there is a `gpu` partition accessible with `-p gpu`
-
-### Interactive jobs
-
-Interactive jobs aren't really interactive. You don't get an interactive shell on a compute node. Rather, you can get a job allocation with `salloc` and you drop into a subshell on the same node with a bunch of environment variable updates. Then you can run `srun ...` until your allocation times out or you `exit`.
-
-## Get the sources
-
-**Provisional: we hit a maximum number of files, so I'm currently sharing `SOURCES=/cfs/klemming/home/e/ervi/sources` instead.**
-
-```shell
-umask 0002
-mkdir -p /cfs/klemming/projects/snic/membrane-infection/sources
-export SOURCES=/cfs/klemming/projects/snic/membrane-infection/sources
-```
-
-```shell
-cd $SOURCES
-wget https://gitlab.com/gromacs/gromacs/-/archive/v2023.1/gromacs-v2023.1.tar.bz2
-tar xvf gromacs-v2023.1.tar.bz2
-export GROMACS_SRC=$PWD/gromacs-v2023.1
-```
-
-```shell
-cd $SOURCES
-wget https://test-files.pythonhosted.org/packages/f9/40/9bc480c86ea1dc12736d740e50a0c4007196e598d57bd4644f1a3ca45e51/gmxapi-0.4.1rc2.tar.gz
-tar xvf gmxapi-0.4.1rc2.tar.gz
-export GMXAPI_SRC=$PWD/gmxapi-0.4.1rc2
-```
-
-```shell
-cd $SOURCES
-wget https://files.pythonhosted.org/packages/ca/9d/c8dfd5a621cf518845bcf2fbf22d07b6b187058801448bad8724041010f3/brer-md-2.0.0b9.tar.gz
-tar xvf brer-md-2.0.0b9.tar.gz
-export BRER_SRC=$PWD/brer-md-2.0.0b9
-```
-
 ## Quick start installation notes (Work In Progress)
 
 For convenience and reproducibility, we will install what we can into the shared project directory: `/cfs/klemming/projects/snic/membrane-infection/`
@@ -179,6 +99,90 @@ srun -n 2 -c 4 `which python` -m mpi4py -m pytest -x -rA -l $GMXAPI_SRC/test
 /cfs/klemming/projects/snic/membrane-infection/install-mpi/
 #### MPI GROMACS with GPU
 /cfs/klemming/projects/snic/membrane-infection/install-mpi-gpu/
+
+##
+
+The following notes describe how the quick start resources are prepared.
+
+## Tool chains
+
+Reference PDC docs on the [cray programming environment](https://www.pdc.kth.se/support/documents/basics/quickstartdardel.html#the-cray-programming-environment)
+
+Normally, we would probably want:
+* PrgEnv-cray (default)
+* cray-libsci
+* cray-fftw
+* cray-mpich
+
+All of the above are supposedly associated with `module load PDC`, but do not seem to be loaded automatically.
+
+The [provided GROMACS module](https://www.pdc.kth.se/software/software/GROMACS/cpe22.06/2023-cpeGNU-22.06/index_using.html)
+(`module load PDC/22.06` and then either `gromacs/2023-cpeGNU-22.06` or `gromacs/2023-cpeGNU-22.06-gpu`) **does not** provide the gmxapi support library or legacy headers (needed for pluggable restraints).
+This module provides multiple gromacs installations, though, and would [confuse CMake](https://gitlab.com/gromacs/gromacs/-/issues/4334), anyway.
+
+We may make reference to the [easybuild recipe](https://www.pdc.kth.se/software/software/GROMACS/cpe22.06/2023-cpeGNU-22.06/index_building.html)
+It indicates a preference for a non-default (cpeGNU) toolchain. (*TBD:* I have sent an email to ask why this seemed appropriate to the admins.)
+
+Also note that the provided installation was built with `craype-hugepages8M` loaded.
+
+The [GPU build recipe](https://github.com/PDC-support/PDC-SoftwareStack/blob/master/easybuild/easyconfigs/g/gromacs-2023-cpeGNU-22.06-gpu.eb) has even more interesting stuff to consider.
+
+Or we might prefer to try to [extend their Spack environment](https://www.pdc.kth.se/support/documents/software_development/spack.html).
+
+### MPI
+
+Note: On Cray systems, it can be a problem to try to build software (including auto-detecting hardware) on a login node instead of during a compute job. Tests will fail with srun errors. Importing compiled Python modules will probably fail with something like
+```
+$ . $HOME/install/gromacs23-mpi/bin/GMXRC
+$ pip install --no-build-isolation gmxapi
+$ python
+>>> import gmxapi._gmxapi
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ImportError: /opt/cray/pe/lib64/libsci_cray_mp.so.5: cannot allocate memory in static TLS block
+```
+This error can be avoided by setting `LD_PRELOAD=/opt/cray/pe/lib64/cce/libcraymp.so.1`, but it is not clear to me why this should be necessary (why it isn't set by default, for instance, and what its actual affect is).
+
+## Allocation
+
+Eric (ervi) has access under project SNIC 2021/3-26. This translates to `-A snic2022-3-22` for job submission, according to `projinfo`.
+
+The GPU nodes are [not well documented](https://www.pdc.kth.se/support/documents/run_jobs/job_scheduling.html#dardel-partitions) but [Building for AMD GPUs](https://www.pdc.kth.se/support/documents/software_development/development_gpu.html#build-and-run-examples) indicates there is a `gpu` partition accessible with `-p gpu`
+
+### Interactive jobs
+
+Interactive jobs aren't really interactive. You don't get an interactive shell on a compute node. Rather, you can get a job allocation with `salloc` and you drop into a subshell on the same node with a bunch of environment variable updates. Then you can run `srun ...` until your allocation times out or you `exit`.
+
+## Get the sources
+
+**Provisional: we hit a maximum number of files, so I'm currently sharing `SOURCES=/cfs/klemming/home/e/ervi/sources` instead.**
+
+```shell
+umask 0002
+mkdir -p /cfs/klemming/projects/snic/membrane-infection/sources
+export SOURCES=/cfs/klemming/projects/snic/membrane-infection/sources
+```
+
+```shell
+cd $SOURCES
+wget https://gitlab.com/gromacs/gromacs/-/archive/v2023.1/gromacs-v2023.1.tar.bz2
+tar xvf gromacs-v2023.1.tar.bz2
+export GROMACS_SRC=$PWD/gromacs-v2023.1
+```
+
+```shell
+cd $SOURCES
+wget https://test-files.pythonhosted.org/packages/f9/40/9bc480c86ea1dc12736d740e50a0c4007196e598d57bd4644f1a3ca45e51/gmxapi-0.4.1rc2.tar.gz
+tar xvf gmxapi-0.4.1rc2.tar.gz
+export GMXAPI_SRC=$PWD/gmxapi-0.4.1rc2
+```
+
+```shell
+cd $SOURCES
+wget https://files.pythonhosted.org/packages/ca/9d/c8dfd5a621cf518845bcf2fbf22d07b6b187058801448bad8724041010f3/brer-md-2.0.0b9.tar.gz
+tar xvf brer-md-2.0.0b9.tar.gz
+export BRER_SRC=$PWD/brer-md-2.0.0b9
+```
 
 ## tmpi-GROMACS 2023, gmxapi 0.4.1rc2, brer-md, Python 3.9
 
