@@ -282,21 +282,19 @@ exit
 Make sure to get the mpi4py provided by the sysadmins! Use `--system-site-packages`.
 
 ```shell
-module load cray-python/3.9.12.1 PDC/22.06 cmake/3.23.0 cray-fftw/3.3.10.1
-python -m venv --system-site-packages ~/py39mpi23
-. ~/py39mpi23/bin/activate
+module load PDC/22.06
+module load cpeGNU/22.06
+module load craype-hugepages8M cmake/3.23.0 craype-accel-amd-gfx90a cray-fftw/3.3.10.1 rocm/5.3.3 hipsycl/0.9.4-cpeGNU-22.06-rocm-5.3.3-llvm cray-python/3.9.12.1
+python -m venv --system-site-packages ~/py39tmpi23gpu
+. ~/py39tmpi23gpu/bin/activate
 python -m ensurepip
 python -m pip install --upgrade pip
 ```
-
-Warning: if you do additional `module` load/unload commands, your Python virtual environment will probably get confused, and you may have to `deactivate; . ~/py39mpi23/bin/activate` again. However, that might also break other module environments, requiring `module unload cmake; module load cmake/3.23.0` again.
 
 ```shell
 pip install --upgrade pip setuptools wheel
 pip install --upgrade pybind11
 ```
-
-The Cray MPICH version with this tool chain seems to be mpich 8.1.17. The system-provided mpi4py seems to be built with a slightly older version, but I expect it will be compatible.
 
 ### Build and test the software
 
@@ -307,16 +305,23 @@ cd software
 wget ftp://ftp.gromacs.org/gromacs/gromacs-2023.1.tar.gz
 tar xvf gromacs-2023.1.tar.gz
 cd gromacs-2023.1
-mkdir build
-cd build
-cmake .. -DCMAKE_INSTALL_PREFIX=$HOME/install/gromacs23-mpi -DGMX_MPI=ON -DGMX_HWLOC=ON -DGMX_INSTALL_LEGACY_API=ON
+mkdir build-tmpi-gpu
+cd build-tmpi-gpu
+cmake $GROMACS_SRC -DCMAKE_INSTALL_PREFIX=$GROMACS_DIR \
+    -DGMX_MPI=OFF -DGMX_INSTALL_LEGACY_API=ON -DCMAKE_BUILD_TYPE=Release -DGMX_BUILD_OWN_FFTW=OFF \
+    -DGMX_SIMD=AVX2_256 -DGMX_OPENMP=ON -DGMXAPI=ON \
+    -DCMAKE_C_COMPILER=${ROCM_PATH}/llvm/bin/clang \
+    -DCMAKE_CXX_COMPILER=${ROCM_PATH}/llvm/bin/clang++ \
+    -DGMX_GPU=SYCL -DGMX_SYCL_HIPSYCL=ON -DHIPSYCL_TARGETS='hip:gfx90a' 
+# TODO: Why no GMX_HWLOC=ON?
 cmake --build . --target install -- -j10
 cd ..; cd ..
 
-. $HOME/install/gromacs23-mpi/bin/GMXRC
-pip cache remove gmxapi
+. $GROMACS_DIR/bin/GMXRC
+pip cache purge
+pip install -r $GROMACS_SRC/python_packaging/gmxapi/requirements.txt
 pip install --no-build-isolation gmxapi
-pytest gromacs-2023/python_packaging/gmxapi/test
+srun -n 1 `which python` -m pytest -x -rA -l $GMXAPI_SRC/test
 ```
 
 Note that full MPI testing looks something more like
