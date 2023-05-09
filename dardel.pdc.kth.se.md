@@ -13,7 +13,7 @@ export PROJECT=/cfs/klemming/projects/snic/membrane-infection
 export SOURCES=/cfs/klemming/home/e/ervi/sources
 export GROMACS_SRC=$SOURCES/gromacs-v2023.1
 export GMXAPI_SRC=$SOURCES/gmxapi-0.4.1rc2
-export BRER_SRC=$SOURCES/brer-md-2.0.0b9
+export BRER_SRC=$SOURCES/brer-md-2.0.0b10
 ```
 
 #### tMPI GROMACS without GPU
@@ -32,7 +32,7 @@ python -m pip install --upgrade pip
 pip install --upgrade setuptools wheel
 pip install --upgrade pybind11 pytest
 pip install --no-build-isolation $GROMACS_DIR/share/gmxapi-0.4.1rc2-cp39-cp39-linux_x86_64.whl
-pip install --no-build-isolation $GROMACS_DIR/share/brer_md-2.0.0b9-cp39-cp39-linux_x86_64.whl
+pip install --no-build-isolation $GROMACS_DIR/share/brer_md-2.0.0b10-cp39-cp39-linux_x86_64.whl
 ```
 
 Subsequent usage (include the following in job scripts):
@@ -42,7 +42,7 @@ export PROJECT=/cfs/klemming/projects/snic/membrane-infection
 export SOURCES=/cfs/klemming/home/e/ervi/sources
 export GROMACS_SRC=$SOURCES/gromacs-v2023.1
 export GMXAPI_SRC=$SOURCES/gmxapi-0.4.1rc2
-export BRER_SRC=$SOURCES/brer-md-2.0.0b9
+export BRER_SRC=$SOURCES/brer-md-2.0.0b10
 # config specific
 export PREFIX=$PROJECT/install
 . $PREFIX/modules.sh
@@ -58,7 +58,7 @@ Sample test job: 1 proc, 4 cores
 export PROJECT=/cfs/klemming/projects/snic/membrane-infection
 export SOURCES=/cfs/klemming/home/e/ervi/sources
 export GMXAPI_SRC=$SOURCES/gmxapi-0.4.1rc2
-export BRER_SRC=$SOURCES/brer-md-2.0.0b9
+export BRER_SRC=$SOURCES/brer-md-2.0.0b10
 export PREFIX=$PROJECT/install
 . $PREFIX/modules.sh
 . ~/py39tmpi23/bin/activate
@@ -66,7 +66,7 @@ export PREFIX=$PROJECT/install
 # gmxapi test
 srun -n 1 -c 4 `which python` -m pytest -x -rA -l --log-cli-level debug $GMXAPI_SRC/test
 # brer test
-srun -n 1 -c 4 `which python` -m pytest $BRER_SRC/tests
+srun -n 1 -c 4 `which python` -m pytest -x -rA -l --log-cli-level debug $BRER_SRC/tests
 ```
 
 Sample test job: 2 procs, 8 cores
@@ -78,7 +78,7 @@ Sample test job: 2 procs, 8 cores
 export PROJECT=/cfs/klemming/projects/snic/membrane-infection
 export SOURCES=/cfs/klemming/home/e/ervi/sources
 export GMXAPI_SRC=$SOURCES/gmxapi-0.4.1rc2
-export BRER_SRC=$SOURCES/brer-md-2.0.0b9
+export BRER_SRC=$SOURCES/brer-md-2.0.0b10
 export PREFIX=$PROJECT/install
 . $PREFIX/modules.sh
 . ~/py39tmpi23/bin/activate
@@ -175,9 +175,9 @@ export GMXAPI_SRC=$PWD/gmxapi-0.4.1rc2
 
 ```shell
 cd $SOURCES
-wget https://files.pythonhosted.org/packages/ca/9d/c8dfd5a621cf518845bcf2fbf22d07b6b187058801448bad8724041010f3/brer-md-2.0.0b9.tar.gz
-tar xvf brer-md-2.0.0b9.tar.gz
-export BRER_SRC=$PWD/brer-md-2.0.0b9
+wget https://files.pythonhosted.org/packages/9e/27/522faac1c632c4ef826470a8d7774ef138f77050553abb08a5a980167adc/brer-md-2.0.0b10.tar.gz
+tar xvf brer-md-2.0.0b10.tar.gz
+export BRER_SRC=$PWD/brer-md-2.0.0b10
 ```
 
 ## tmpi-GROMACS 2023, gmxapi 0.4.1rc2, brer-md, Python 3.9
