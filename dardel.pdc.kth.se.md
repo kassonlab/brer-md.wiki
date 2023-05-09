@@ -1,6 +1,6 @@
 [Dardel](https://www.pdc.kth.se/hpc-services/computing-systems/dardel-1.1043529) is a [Cray environment](https://www.pdc.kth.se/support/documents/basics/quickstartdardel.html#the-cray-programming-environment) at PDC, Sweden.
 
-## Quick start installation notes (Work In Progress)
+## Quick start installation notes
 
 For convenience and reproducibility, we will install what we can into the shared project directory: `/cfs/klemming/projects/snic/membrane-infection/`
 
